@@ -69,6 +69,45 @@ src/
 
 ## Database Schema
 
+```mermaid
+erDiagram
+    USER ||--o| DOCTOR_PROFILE : has_one
+    USER ||--o{ CONSULTATION : "as patient"
+    USER ||--o{ CONSULTATION : "as doctor"
+    CONSULTATION ||--o{ MESSAGE : contains
+    USER ||--o{ MESSAGE : sends
+
+    USER {
+        int id PK
+        string name
+        string email UK
+        string password
+        enum role "PATIENT | DOCTOR"
+        timestamp createdAt
+    }
+    DOCTOR_PROFILE {
+        int id PK
+        int user_id FK
+        string specialization
+        int years_of_experience
+    }
+    CONSULTATION {
+        int id PK
+        int patient_id FK
+        int doctor_id FK
+        enum status "PENDING | ACTIVE | COMPLETED"
+        timestamp createdAt
+        timestamp updatedAt
+    }
+    MESSAGE {
+        int id PK
+        int consultation_id FK
+        int sender_id FK
+        text message
+        timestamp timestamp
+    }
+```
+
 **users**
 | column     | type                  | notes                  |
 |------------|-----------------------|-------------------------|
