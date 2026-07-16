@@ -27,6 +27,11 @@ const User = sequelize.define(
       type: DataTypes.ENUM('PATIENT', 'DOCTOR'),
       allowNull: false,
     },
+    clinicId: {
+      type: DataTypes.UUID,
+      allowNull: true,
+      field: 'clinic_id',
+    },
   },
   {
     tableName: 'users',
